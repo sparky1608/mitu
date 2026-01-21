@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Mitu 🤍</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fdeff4, #e8f6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 360px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      color: #ff6f91;
+      margin-bottom: 8px;
+      font-size: 26px;
+    }
+
+    .sub {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .heart {
+      font-size: 42px;
+      animation: pulse 1.6s infinite;
+      margin: 18px 0;
+    }
+
+    .btn {
+      margin-top: 22px;
+      background: #ff6f91;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff4f7b;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0.8; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts -->
+  <script>
+    setInterval(() => {
+      const el = document.createElement("div");
+      el.className = "floating";
+      el.innerHTML = "🤍";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }, 600);
+  </script>
+
+  <div class="card">
+    <h1>Mitu 🤍</h1>
+    <div class="sub">This is just for you</div>
+
+    <div class="heart">💗</div>
+
+    <p id="msg1">
+      Hey Mitu,<br><br>
+      I know you’re feeling heavy right now.
+      And you know what?
+      <br><br>
+      You don’t have to explain anything.
+      You don’t have to be okay.
+    </p>
+
+    <p id="msg2" class="hidden">
+      Just remember this, slowly…<br><br>
+      🌸 You are not weak for feeling this way.<br>
+      🌸 You are allowed to pause.<br>
+      🌸 You are deeply cared for.
+    </p>
+
+    <p id="msg3" class="hidden">
+      Close your eyes for a second…<br><br>
+      Take a soft breath in 🤍<br>
+      Let it out gently 🌿
+      <br><br>
+      I’m coming to meet you soon,
+      and whenever you’re ready,
+      I’ll listen.
+    </p>
+
+    <p id="msg4" class="hidden">
+      Until then…<br><br>
+      Smile just a little for me 😊<br>
+      Because your smile matters.
+    </p>
+
+    <button class="btn" onclick="nextMsg()">Tap gently 🤍</button>
+
+    <div class="signature">
+      — someone who cares about you 🌸
+    </div>
+  </div>
+
+  <script>
+    let step = 1;
+    function nextMsg() {
+      if (step === 1) {
+        msg1.classList.add("hidden");
+        msg2.classList.remove("hidden");
+      } else if (step === 2) {
+        msg2.classList.add("hidden");
+        msg3.classList.remove("hidden");
+      } else if (step === 3) {
+        msg3.classList.add("hidden");
+        msg4.classList.remove("hidden");
+      } else {
+        alert("You are not alone, Mitu 🤍");
+      }
+      step++;
+    }
+  </script>
+
+</body>
+</html>
